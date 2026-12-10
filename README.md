@@ -23,6 +23,11 @@ Inspect:
     $ minikube kubectl get nodes
     $ minikube kubectl get pods -A
 
+That's a bit tedious to repeat `minikube kubectl` every time. We might want to
+shorten this command to just `minikube`. Shell allows us to define such aliases:
+
+    $ alias kubectl="minikube kubectl --"
+
 Build the image as usual and import it into Minikube (worker and queue can
 share same image):
 
