@@ -1,0 +1,22 @@
+# Unlike the workers, the producer is a finite process. It is naturally
+# represented by a Kubernetes Job rather than a Deployment.
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: producer
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: producer
+          image: rq-demo:v1
+          imagePullPolicy: Never
+          command: ["python", "submit.py"]
+          args:
+            - "--nx=6"
+            - "--ny=4"
+            - "--tile-size=512"
+            - "--max-iter=2000"
